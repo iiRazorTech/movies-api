@@ -1,13 +1,263 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  background-color: rgba(153, 106, 43, 0.218);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.click {
+  cursor: pointer;
+  transition: all 300ms ease;
+}
+
+.click:hover {
+  transform: scale(1.1);
+}
+
+.click:active {
+  transform: scale(0.8);
+}
+
+/*
+
+NAV
+
+*/
+
+
+
+#nav {
+  background-image: url('components/nav__background.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  height: 450px;
+}
+
+
+
+/* MOVIE SEARCH ENGINE  */
+
+.movie__search--container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.sort__filter {
+  margin-top: 4px;
+  padding-left: 24px;
+}
+
+.movie__sort {
+  padding: 10px 16px;
+  font-size: 16px;
+  border-radius: 50px;
+  border: 1px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+}
+
+.movie__search--label {
+  color: rgb(219, 35, 35);
+  text-align: right;
+  font-weight: 700;
+  margin-left: 100px;
+}
+
+.movie-input {
+  width: 300px;
+  padding: 8px;
+  font-size: 16px;
+  border: none;
+  border-radius: 50px;
+}
+
+.search_btn {
+  width: 100%;
+  max-width: 100px;
+  margin-top: 10px;
+  height: 50px;
+  border: none;
+  border-radius: 50px;
+  font-size: 20px;
+  background-color: rgb(198, 47, 47);
+  color: white;
+}
+
+.movie__search--form-row {
+  display: flex;
+  gap: 20px; 
+  align-items: center;
+  margin: 0 auto;
+}
+
+.movie__label {
+  white-space: nowrap;
+}
+
+
+/* Movie Reults */
+
+.movie__result--container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px; 
+  padding: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.movie__details--container {
+  max-width: 1200px;
+  margin: 4rem auto;
+  display: flex;
+  gap: 2rem;
+  padding: 0 2rem;
+  flex-wrap: wrap;
+  color: #3a1f0e;
+}
+
+.movie__poster {
+  width: 300px;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.movie__info {
+  flex: 1;
+}
+
+.movie__info h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.movie__info p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  color: #4f2e16;
+}
+
+.movie__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+}
+
+.movie__img {
+  margin-bottom: 16px;
+  width: 100%;
+  max-width: 150px; 
+  height: auto;
+}
+
+.movie__title {
+  color: red;
+  margin-bottom: 8px;
+}
+
+.learn-more_btn {
+  width: 100px;
+  height: 40px;
+  border: none;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: rgb(198, 47, 47);
+  color: white;
+  margin-top: 12px;
+}
+
+.loading__state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* Key Frames */
+
+@keyframes fadeInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in-right {
+  opacity: 0;
+  animation: fadeInRight 0.8s  ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.fade-in-left {
+  opacity: 0;
+  animation: fadeInLeft 0.8s  ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+/* TABLETS, LARGE PHONES, SMALL PHONES */
+
+@media (max-width: 768px) {
+  #nav {
+    display: none;
+  }
+  .movie__search--form-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .search_btn,
+  .movie-input {
+    width: 100%;
+    max-width: 100%;
+  }
+  .sort__filter {
+    padding-left: 60px;
+    width: 100%;
+    margin-top: 10px;
+  }
+  #movie__result--container {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .modal-content {
+    width: 90%;
+    max-height: 90vh;
+    padding: 16px;
+  }
+  .movie__label {
+    display: none;
+  }
+  .movie__search--label {
+    margin-right: 100px;
+  }
 }
